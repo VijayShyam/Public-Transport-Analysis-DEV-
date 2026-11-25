@@ -1,0 +1,7 @@
+item,value
+input_folder,/home/vijayshyam/DEV
+output_folder,/home/vijayshyam/DEV/analysis_output
+BMTC interpretation,GTFS scheduled service; scheduled events are not passenger counts
+BMRCL interpretation,Recorded metro ridership by station/hour and origin-destination pair
+date comparability,BMRCL data starts 2025-08-01; BMTC feed metadata indicates 2026-09-07 to 2027-09-07; not same period
+outlier handling,IQR flags are for review; no records automatically removed because they are outliers

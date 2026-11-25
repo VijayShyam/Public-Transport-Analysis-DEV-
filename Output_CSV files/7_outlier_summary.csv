@@ -1,0 +1,4 @@
+dataset,column,valid_values,q1,q3,iqr,lower_bound,upper_bound,potential_outlier_count,interpretation
+bmtc_trip_durations,duration_minutes,57836,35.0,89.98333333333333,54.983333333333334,-47.474999999999994,172.45833333333331,69,Flag for review only; not automatically deleted
+bmrcl_station_hourly,Ridership,92280,14.0,496.0,482.0,-709.0,1219.0,5581,Flag for review only; not automatically deleted
+bmrcl_stationpair_hourly,Ridership,1273629,2.0,10.0,8.0,-10.0,22.0,126305,Flag for review only; not automatically deleted

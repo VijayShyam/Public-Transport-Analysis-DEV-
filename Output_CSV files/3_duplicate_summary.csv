@@ -1,0 +1,13 @@
+dataset,rows_before,exact_duplicate_rows,rows_after_drop_duplicates
+bmtc_agency,1,0,1
+bmtc_attributions,2,0,2
+bmtc_calendar,1,0,1
+bmtc_fare_attributes,110,0,110
+bmtc_fare_rules,170161,0,170161
+bmtc_feed_info,1,0,1
+bmtc_routes,4434,0,4434
+bmtc_stops,9960,0,9960
+bmtc_stop_times,1540686,0,1540686
+bmtc_trips,57836,0,57836
+bmrcl_station_hourly,92280,0,92280
+bmrcl_stationpair_hourly,1273629,0,1273629

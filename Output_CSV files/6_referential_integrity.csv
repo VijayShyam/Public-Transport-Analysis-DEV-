@@ -1,0 +1,4 @@
+check,invalid_reference_count,records_checked,result,note
+trips.route_id exists in routes.route_id,0,57836,PASS,Checks route references in GTFS
+stop_times.trip_id exists in trips.trip_id,0,1540686,PASS,Checks trip references in GTFS
+stop_times.stop_id exists in stops.stop_id,0,1540686,PASS,Checks stop references in GTFS

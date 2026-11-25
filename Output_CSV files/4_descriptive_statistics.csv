@@ -1,0 +1,80 @@
+dataset,column,count,unique,top,freq,mean,std,min,25%,50%,75%,max
+bmtc_agency,agency_id,1.0,,,,1.0,,1.0,1.0,1.0,1.0,1.0
+bmtc_agency,agency_name,1.0,1,BMTC,1,,,,,,,
+bmtc_agency,agency_url,1.0,1,https://mybmtc.karnataka.gov.in/english,1,,,,,,,
+bmtc_agency,agency_timezone,1.0,1,Asia/Kolkata,1,,,,,,,
+bmtc_agency,agency_lang,1.0,1,en,1,,,,,,,
+bmtc_attributions,attribution_id,2.0,2,bmtc,1,,,,,,,
+bmtc_attributions,organization_name,2.0,2,Bengaluru Metropolitan Transport Corporation,1,,,,,,,
+bmtc_attributions,is_producer,1.0,,,,1.0,,1.0,1.0,1.0,1.0,1.0
+bmtc_attributions,is_operator,1.0,,,,1.0,,1.0,1.0,1.0,1.0,1.0
+bmtc_attributions,is_authority,1.0,,,,1.0,,1.0,1.0,1.0,1.0,1.0
+bmtc_attributions,attribution_url,2.0,2,https://mybmtc.karnataka.gov.in/english,1,,,,,,,
+bmtc_calendar,monday,1.0,,,,1.0,,1.0,1.0,1.0,1.0,1.0
+bmtc_calendar,tuesday,1.0,,,,1.0,,1.0,1.0,1.0,1.0,1.0
+bmtc_calendar,wednesday,1.0,,,,1.0,,1.0,1.0,1.0,1.0,1.0
+bmtc_calendar,thursday,1.0,,,,1.0,,1.0,1.0,1.0,1.0,1.0
+bmtc_calendar,friday,1.0,,,,1.0,,1.0,1.0,1.0,1.0,1.0
+bmtc_calendar,saturday,1.0,,,,1.0,,1.0,1.0,1.0,1.0,1.0
+bmtc_calendar,sunday,1.0,,,,1.0,,1.0,1.0,1.0,1.0,1.0
+bmtc_calendar,start_date,1.0,,,,20260907.0,,20260907.0,20260907.0,20260907.0,20260907.0,20260907.0
+bmtc_calendar,end_date,1.0,,,,20270907.0,,20270907.0,20270907.0,20270907.0,20270907.0,20270907.0
+bmtc_calendar,service_id,1.0,,,,1.0,,1.0,1.0,1.0,1.0,1.0
+bmtc_fare_attributes,fare_id,110.0,110,F10,1,,,,,,,
+bmtc_fare_attributes,price,110.0,,,,145.9,119.36025570600054,5.0,42.25,108.5,241.25,441.5
+bmtc_fare_attributes,currency_type,110.0,1,INR,110,,,,,,,
+bmtc_fare_attributes,payment_method,110.0,,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bmtc_fare_attributes,transfers,110.0,,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bmtc_fare_attributes,transfer_duration,110.0,,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bmtc_fare_attributes,agency_id,110.0,,,,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+bmtc_fare_rules,fare_id,170161.0,110,F30,22837,,,,,,,
+bmtc_fare_rules,route_id,124402.0,,,,5116.506133341908,2902.536378487557,1096.0,2185.0,6013.0,7366.0,9720.0
+bmtc_fare_rules,origin_id,170161.0,4569,KDBNH1,1628,,,,,,,
+bmtc_fare_rules,destination_id,170161.0,4569,SJPIBJN,1616,,,,,,,
+bmtc_feed_info,feed_publisher_name,1.0,1,Vonter,1,,,,,,,
+bmtc_feed_info,feed_publisher_url,1.0,1,https://github.com/Vonter/bmtc-gtfs,1,,,,,,,
+bmtc_feed_info,feed_lang,1.0,1,en,1,,,,,,,
+bmtc_feed_info,feed_start_date,1.0,,,,20260907.0,,20260907.0,20260907.0,20260907.0,20260907.0,20260907.0
+bmtc_feed_info,feed_end_date,1.0,,,,20270907.0,,20270907.0,20270907.0,20270907.0,20270907.0,20270907.0
+bmtc_feed_info,feed_version,1.0,,,,20260907.0,,20260907.0,20260907.0,20260907.0,20260907.0,20260907.0
+bmtc_feed_info,feed_contact_email,1.0,1,me@vonter.in,1,,,,,,,
+bmtc_feed_info,feed_contact_url,1.0,1,https://github.com/Vonter/bmtc-gtfs,1,,,,,,,
+bmtc_routes,route_long_name,4434.0,3702,Kempegowda Bus Station ⇔ Kempegowda Bus Station,12,,,,,,,
+bmtc_routes,route_short_name,4434.0,4434,244-C VSD,1,,,,,,,
+bmtc_routes,agency_id,4434.0,,,,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+bmtc_routes,route_type,4434.0,,,,3.0,0.0,3.0,3.0,3.0,3.0,3.0
+bmtc_routes,route_id,4434.0,,,,5358.100811907983,2738.842356311625,991.0,2841.25,5176.5,7932.5,9727.0
+bmtc_stops,stop_name,9960.0,5211,Lakshmipura,13,,,,,,,
+bmtc_stops,parent_station,77.0,12,20921_ST,28,,,,,,,
+bmtc_stops,zone_id,9761.0,4569,KBS1,33,,,,,,,
+bmtc_stops,stop_id,9960.0,9960,21629,1,,,,,,,
+bmtc_stops,stop_desc,9505.0,9505,12th Block Nagarabhavi (Towards AIT College),1,,,,,,,
+bmtc_stops,stop_lat,9960.0,,,,13.005996652359437,0.2666949966912967,12.0308,12.90277,12.98341,13.076762500000001,17.77218
+bmtc_stops,stop_lon,9960.0,,,,77.55624575943774,0.23052004708797208,75.11731,77.488685,77.575775,77.6613325,78.39418
+bmtc_stops,location_type,12.0,,,,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+bmtc_stops,platform_code,77.0,38,1,10,,,,,,,
+bmtc_stop_times,trip_id,1540686.0,,,,27700.077424601768,16654.88911067473,1.0,12962.0,27349.0,41674.0,57836.0
+bmtc_stop_times,arrival_time,1540686.0,73446,08:30:00,702,,,,,,,
+bmtc_stop_times,departure_time,1540686.0,73446,08:30:00,702,,,,,,,
+bmtc_stop_times,stop_id,1540686.0,9948,20922,5520,,,,,,,
+bmtc_stop_times,stop_sequence,1540686.0,,,,18.995280024612413,13.66424612694057,1.0,8.0,16.0,27.0,96.0
+bmtc_stop_times,stop_headsign,1540686.0,1570,Kempegowda Bus Station,220718,,,,,,,
+bmtc_trips,route_id,57836.0,,,,3742.8694411785045,2753.362054516846,991.0,1548.0,2501.0,6026.0,9727.0
+bmtc_trips,service_id,57836.0,,,,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+bmtc_trips,trip_headsign,57836.0,1570,Kempegowda Bus Station,7639,,,,,,,
+bmtc_trips,direction_id,57836.0,,,,0.4844906286741822,0.49976372205672664,0.0,0.0,0.0,1.0,1.0
+bmtc_trips,shape_id,57836.0,7355,375-D UP,204,,,,,,,
+bmtc_trips,trip_id,57836.0,,,,28918.5,16695.959421368992,1.0,14459.75,28918.5,43377.25,57836.0
+bmrcl_station_hourly,Date,92280.0,48,2025-08-11,1992,,,,,,,
+bmrcl_station_hourly,Hour,92280.0,,,,11.5,6.92222405916565,0.0,5.75,11.5,17.25,23.0
+bmrcl_station_hourly,Station,92280.0,83,Attiguppe,1152,,,,,,,
+bmrcl_station_hourly,Ridership,92280.0,,,,366.6870611183355,492.5331220209273,0.0,14.0,213.0,496.0,4425.0
+bmrcl_stationpair_hourly,Date,1273629.0,18,2025-08-18,86419,,,,,,,
+bmrcl_stationpair_hourly,Hour,1273629.0,,,,14.550147648962138,4.913090821732616,0.0,10.0,15.0,19.0,23.0
+bmrcl_stationpair_hourly,Origin Station,1273629.0,83,"Nadaprabhu Kempegowda Station, Majestic",25063,,,,,,,
+bmrcl_stationpair_hourly,Destination Station,1273629.0,83,"Nadaprabhu Kempegowda Station, Majestic",24403,,,,,,,
+bmrcl_stationpair_hourly,Ridership,1273629.0,,,,9.468593287370185,16.797462536653285,1.0,2.0,4.0,10.0,1036.0
+bmrcl_stationpair_hourly,Travelled Stations,1273629.0,,,,14.023339606745763,8.401614772443345,0.0,7.0,13.0,20.0,44.0
+bmrcl_stationpair_hourly,Fare Slab,1273629.0,,,,5.650702049026836,2.4251361551899593,1.0,4.0,6.0,7.0,10.0
+bmrcl_stationpair_hourly,Fare,1273629.0,,,,56.17321056602825,23.71325390246068,10.0,40.0,60.0,70.0,90.0
+bmrcl_stationpair_hourly,Revenue,1273629.0,,,,448.126699376349,684.5924386916872,10.0,90.0,210.0,500.0,33040.0

@@ -1,0 +1,27 @@
+dataset,step,action,rows_before,rows_after,rows_affected
+bmtc_agency,Exact duplicate handling,Removed exact duplicate rows in analysis copy; original source left unchanged,1,1,0
+bmtc_attributions,Exact duplicate handling,Removed exact duplicate rows in analysis copy; original source left unchanged,2,2,0
+bmtc_calendar,Exact duplicate handling,Removed exact duplicate rows in analysis copy; original source left unchanged,1,1,0
+bmtc_fare_attributes,Exact duplicate handling,Removed exact duplicate rows in analysis copy; original source left unchanged,110,110,0
+bmtc_fare_rules,Exact duplicate handling,Removed exact duplicate rows in analysis copy; original source left unchanged,170161,170161,0
+bmtc_feed_info,Exact duplicate handling,Removed exact duplicate rows in analysis copy; original source left unchanged,1,1,0
+bmtc_routes,Exact duplicate handling,Removed exact duplicate rows in analysis copy; original source left unchanged,4434,4434,0
+bmtc_stops,Exact duplicate handling,Removed exact duplicate rows in analysis copy; original source left unchanged,9960,9960,0
+bmtc_stop_times,Exact duplicate handling,Removed exact duplicate rows in analysis copy; original source left unchanged,1540686,1540686,0
+bmtc_trips,Exact duplicate handling,Removed exact duplicate rows in analysis copy; original source left unchanged,57836,57836,0
+bmtc_calendar,Date type correction,Converted start_date from int64 to datetime; invalid dates become NaT,1,1,0
+bmtc_calendar,Date type correction,Converted end_date from int64 to datetime; invalid dates become NaT,1,1,0
+bmtc_feed_info,Date type correction,Converted feed_start_date from int64 to datetime; invalid dates become NaT,1,1,0
+bmtc_feed_info,Date type correction,Converted feed_end_date from int64 to datetime; invalid dates become NaT,1,1,0
+bmrcl_station_hourly,Exact duplicate handling,Removed exact duplicate rows in analysis copy; original source left unchanged,92280,92280,0
+bmrcl_stationpair_hourly,Exact duplicate handling,Removed exact duplicate rows in analysis copy; original source left unchanged,1273629,1273629,0
+bmrcl_station_hourly,Date type correction,Converted Date from str to datetime64; invalid dates become NaT,92280,92280,0
+bmrcl_station_hourly,Numeric type correction,Converted Hour from int64 to int64; invalid values become missing,92280,92280,0
+bmrcl_station_hourly,Numeric type correction,Converted Ridership from int64 to int64; invalid values become missing,92280,92280,0
+bmrcl_stationpair_hourly,Date type correction,Converted Date from str to datetime64; invalid dates become NaT,1273629,1273629,0
+bmrcl_stationpair_hourly,Numeric type correction,Converted Hour from int64 to int64; invalid values become missing,1273629,1273629,0
+bmrcl_stationpair_hourly,Numeric type correction,Converted Ridership from int64 to int64; invalid values become missing,1273629,1273629,0
+bmrcl_stationpair_hourly,Numeric type correction,Converted Travelled Stations from int64 to int64; invalid values become missing,1273629,1273629,0
+bmrcl_stationpair_hourly,Numeric type correction,Converted Fare Slab from int64 to int64; invalid values become missing,1273629,1273629,0
+bmrcl_stationpair_hourly,Numeric type correction,Converted Fare from int64 to int64; invalid values become missing,1273629,1273629,0
+bmrcl_stationpair_hourly,Numeric type correction,Converted Revenue from int64 to int64; invalid values become missing,1273629,1273629,0
