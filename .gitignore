@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.Python
+
+# Virtual environments
+.venv/
+.venv-*/
+venv/
+env/
+
+# Editors and operating-system files
+.vscode/
+.idea/
+*.swp
+*.swo
+.#*
+~$*
+.~lock.*#
+.DS_Store
+Thumbs.db
+
+# Local reports and temporary exports
+*.docx
+*.pdf
+*.tmp
+*.bak
+
+# Generated analysis output
+analysis_output/
+analysis_output_*/
+analysis-output.zip
+analysis_output.zip
+
+# Local extracted copies and archives
+*.zip
+
+# Raw files larger than GitHub's regular file limit/recommendation
+bmtc/shapes.txt
+bmtc/stop_times.txt
+stationpair-hourly-enhanced.csv
