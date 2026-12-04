@@ -38,7 +38,9 @@ analysis_output.zip
 # Local extracted copies and archives
 *.zip
 
-# Raw files larger than GitHub's regular file limit/recommendation
+# Local extracted/raw copies larger than GitHub's regular file limit/recommendation
+bmtc/
 bmtc/shapes.txt
 bmtc/stop_times.txt
+station-hourly.csv
 stationpair-hourly-enhanced.csv

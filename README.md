@@ -103,6 +103,14 @@ The BMTC feed metadata in the repository records these URLs:
 
 The original BMRCL download URL is not recorded in the current Python script or output manifest. It should be added here only after verifying the original source.
 
+The repository does not commit the largest raw files because GitHub rejects files over 100 MB and warns for files over 50 MB. Keep these files locally when running the full analysis:
+
+- `bmtc/shapes.txt`
+- `bmtc/stop_times.txt`
+- `stationpair-hourly-enhanced.csv`
+
+The script searches the project folder recursively, so the files can be placed in the project root or in a subfolder. The ZIP versions can be retained locally as backups.
+
 ## Reproducibility notes
 
 - The script searches recursively for input files.
