@@ -30,14 +30,17 @@ The analysis performs:
 ```text
 .
 ├── public_transport_analysis.py       # Main analysis script
-├── public_transport_analysis_clean.py # Compact alternative implementation
+├── scripts/                           # Optional compact implementation
+│   └── public_transport_analysis_clean.py
 ├── requirements.txt                   # Python dependencies
-├── Dataset/                           # Dataset copies and source files
-├── analysis_output/                   # Generated CSV summaries and charts
-├── Charts/                            # Selected project charts
-├── Output_CSV files/                  # Earlier compact CSV output set
-├── bmtc/                              # BMTC GTFS files used by the script
-└── README.md
+├── data/                              # Versioned reference data and metadata
+│   ├── BMTC/
+│   └── BMRCL/
+├── figures/                           # Selected project charts
+├── outputs/                            # Compact example CSV outputs
+├── analysis_output/                   # Generated local reports (ignored)
+└── bmtc/                              # Optional local BMTC GTFS files (ignored)
+
 ```
 
 The root-level `public_transport_analysis.py` is the primary implementation. The script searches the current folder and its subfolders, so the input files do not need to be moved into one exact directory.
@@ -109,7 +112,7 @@ The repository does not commit the largest raw files because GitHub rejects file
 - `bmtc/stop_times.txt`
 - `stationpair-hourly-enhanced.csv`
 
-The script searches the project folder recursively, so the files can be placed in the project root or in a subfolder. The ZIP versions can be retained locally as backups.
+The script searches the project folder recursively, so the files can be placed in the project root or in a subfolder. The ZIP versions can be retained locally as backups. If a large raw file must be versioned, place it under `data/raw/`; the `.gitattributes` rules will route it through Git LFS.
 
 ## Reproducibility notes
 

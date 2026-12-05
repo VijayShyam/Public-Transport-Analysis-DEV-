@@ -1,0 +1,4 @@
+# Keep intentionally versioned large raw datasets in Git LFS.
+# Local-only raw files remain excluded by .gitignore.
+data/raw/** filter=lfs diff=lfs merge=lfs -text
+bmtc/** filter=lfs diff=lfs merge=lfs -text

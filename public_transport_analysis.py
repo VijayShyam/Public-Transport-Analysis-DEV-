@@ -10,16 +10,20 @@ What this script does:
 - Creates plots and CSV summary tables in a folder named analysis_output.
 
 Transport objectives and charts:
-  1. BMTC scheduled service by hour                 bmtc_scheduled_arrivals_by_hour.png
-  2. BMTC scheduled trip duration                  bmtc_trip_duration_distribution.png
-  3. BMTC stop service coverage                    bmtc_top_scheduled_stops.png
-  4. BMRCL recorded ridership by hour              bmrcl_station_hourly_ridership_by_hour.png
-  5. BMRCL busiest stations                        bmrcl_station_hourly_top_stations.png
-  6. BMRCL station demand by hour                  bmrcl_station_hourly_station_hour_heatmap.png
-  7. BMRCL busiest origin-destination corridors   bmrcl_stationpair_hourly_top_station_pairs.png
-  8. Directional balance on major corridors        bmrcl_stationpair_hourly_directional_balance.png
-  9. Journey length and fare relationship           bmrcl_stationpair_hourly_journey_length_vs_fare.png
- 10. Revenue and ridership by fare slab             bmrcl_stationpair_hourly_fare_slab_performance.png
+  1. BMTC scheduled service by hour                 1_bmtc_scheduled_arrivals_by_hour.png
+  2. BMTC scheduled trip duration                  2_bmtc_trip_duration.png
+  3. BMRCL station-hourly distribution             3_bmrcl_station_hourly_distribution.png
+  4. BMRCL station-pair distribution               4_bmrcl_stationpair_hourly_distribution.png
+  5. BMRCL recorded ridership by hour              5_bmrcl_station_ridership_by_hour.png
+  6. BMRCL station demand by hour                  6_bmrcl_station_hourly_station_hour_heatmap.png
+  7. BMRCL busiest stations                        7_bmrcl_station_hourly_top_stations.png
+  8. BMRCL busiest origin-destination corridors   8_bmrcl_stationpair_hourly_top_station_pairs.png
+  9. Directional balance on major corridors        9_bmrcl_stationpair_hourly_directional_balance.png
+ 10. Journey length and fare relationship          10_bmrcl_stationpair_hourly_journey_length_vs_fare.png
+ 11. Revenue and ridership by fare slab            11_bmrcl_stationpair_hourly_fare_slab_performance.png
+ 12. BMTC fare distribution                        12_bmtc_gtfs_fare_distribution.png
+ 13. BMTC stop locations                            13_bmtc_stop_locations.png
+ 14. BMTC top scheduled stops                       14_bmtc_top_scheduled_stops.png
 
 Install once:
     pip install pandas numpy matplotlib seaborn
@@ -227,7 +231,7 @@ def analyze_bmtc(tables):
                 plt.xlabel("Longitude")
                 plt.ylabel("Latitude")
                 plt.tight_layout()
-                plt.savefig(OUT / "bmtc_stop_locations.png", dpi=180)
+                plt.savefig(OUT / "13_bmtc_stop_locations.png", dpi=180)
                 plt.close()
             invalid = stops[~(pd.to_numeric(stops[lat_col], errors="coerce").between(-90, 90) &
                               pd.to_numeric(stops[lon_col], errors="coerce").between(-180, 180))]
@@ -258,7 +262,7 @@ def analyze_bmtc(tables):
             by_hour = valid.value_counts().sort_index()
             by_hour.rename_axis("scheduled_hour").rename("stop_arrival_events").to_csv(OUT / "bmtc_scheduled_stop_arrivals_by_hour.csv")
             save_bar(by_hour, "Scheduled stop-arrival events by hour (GTFS schedule)",
-                     "Number of scheduled stop-arrival events", "Hour in GTFS time", "bmtc_scheduled_arrivals_by_hour.png",
+                     "Number of scheduled stop-arrival events", "Hour in GTFS time", "1_bmtc_scheduled_arrivals_by_hour.png",
                      top_n=None, horizontal=False)
             print("Scheduled stop-arrival events by hour:\n", by_hour.to_string())
 
@@ -271,7 +275,7 @@ def analyze_bmtc(tables):
             if name_col:
                 top = stop_summary.groupby(name_col)["scheduled_stop_events"].sum().sort_values(ascending=False).head(20)
                 save_bar(top, "Stops with most scheduled stop events (not passenger counts)",
-                         "Scheduled stop events", "Stop name", "bmtc_top_scheduled_stops.png")
+                         "Scheduled stop events", "Stop name", "14_bmtc_top_scheduled_stops.png")
             stop_summary.to_csv(OUT / "bmtc_stop_scheduled_service_summary.csv", index=False)
 
     # 4) Trip duration estimate from first/last stop times per trip.
@@ -299,7 +303,7 @@ def analyze_bmtc(tables):
             plt.xlabel("Estimated trip duration (minutes)")
             plt.ylabel("Number of trips")
             plt.tight_layout()
-            plt.savefig(OUT / "bmtc_trip_duration_distribution.png", dpi=160)
+            plt.savefig(OUT / "2_bmtc_trip_duration.png", dpi=160)
             plt.close()
 
     # 5) Fare summary if present
@@ -312,7 +316,7 @@ def analyze_bmtc(tables):
         plt.xlabel("Fare (currency as specified in fare_attributes)")
         plt.ylabel("Number of fare entries")
         plt.tight_layout()
-        plt.savefig(OUT / "bmtc_gtfs_fare_distribution.png", dpi=160)
+        plt.savefig(OUT / "12_bmtc_gtfs_fare_distribution.png", dpi=160)
         plt.close()
 
 
@@ -348,7 +352,8 @@ def analyze_metro(name, df):
             plt.xlabel(ridership_col)
             plt.ylabel("Frequency")
             plt.tight_layout()
-            plt.savefig(OUT / f"{name}_ridership_distribution.png", dpi=160)
+            prefix = "3" if name == "bmrcl_station_hourly" else "4"
+            plt.savefig(OUT / f"{prefix}_{name}_distribution.png", dpi=160)
             plt.close()
 
     # Parse the explicit hour first; only fall back to datetime-like fields
@@ -382,7 +387,8 @@ def analyze_metro(name, df):
         plt.xlabel("Hour")
         plt.ylabel("Recorded ridership (sum)")
         plt.tight_layout()
-        plt.savefig(OUT / f"{name}_ridership_by_hour.png", dpi=160)
+        prefix = "5" if name == "bmrcl_station_hourly" else "15"
+        plt.savefig(OUT / f"{prefix}_{name}_ridership_by_hour.png", dpi=160)
         plt.close()
 
     if station_col and ridership_col:
@@ -391,8 +397,9 @@ def analyze_metro(name, df):
     if station_col and ridership_col:
         station_totals = df.groupby(station_col)[ridership_col].sum(min_count=1).sort_values(ascending=False)
         station_totals.to_csv(OUT / f"{name}_ridership_by_station.csv", header=["ridership_sum"])
+        prefix = "7" if name == "bmrcl_station_hourly" else "16"
         save_bar(station_totals, f"{name}: stations with highest recorded ridership",
-                 "Recorded ridership (sum)", "Station", f"{name}_top_stations.png")
+                 "Recorded ridership (sum)", "Station", f"{prefix}_{name}_top_stations.png")
 
         # Objective 6: show how the busiest stations behave across the day.
         if "_analysis_hour" in df and name == "bmrcl_station_hourly":
@@ -412,7 +419,7 @@ def analyze_metro(name, df):
             plt.ylabel("Station")
             plt.title("BMRCL ridership by station and hour: top 15 stations")
             plt.tight_layout()
-            plt.savefig(OUT / f"{name}_station_hour_heatmap.png", dpi=160)
+            plt.savefig(OUT / "6_bmrcl_station_hourly_station_hour_heatmap.png", dpi=160)
             plt.close()
 
     # For station-pair datasets, detect origin/destination fields and summarize flows.
@@ -422,7 +429,7 @@ def analyze_metro(name, df):
         flows = df.groupby([origin_col, dest_col])[ridership_col].sum(min_count=1).sort_values(ascending=False)
         # A record with the same origin and destination is not a travel corridor.
         flows = flows[flows.index.get_level_values(0) != flows.index.get_level_values(1)]
-        flows.head(100).to_csv(OUT / f"{name}_top_station_pair_flows.csv", header=["ridership_sum"])
+        flows.head(100).to_csv(OUT / f"8_{name}_top_station_pair_flows.csv", header=["ridership_sum"])
         if name == "bmrcl_stationpair_hourly":
             # Objective 7: rank the major passenger corridors.
             top_flows = flows.head(20).sort_values()
@@ -433,7 +440,7 @@ def analyze_metro(name, df):
             plt.ylabel("Origin → destination")
             plt.title("Top 20 BMRCL origin-destination corridors")
             plt.tight_layout()
-            plt.savefig(OUT / f"{name}_top_station_pairs.png", dpi=160)
+            plt.savefig(OUT / "8_bmrcl_stationpair_hourly_top_station_pairs.png", dpi=160)
             plt.close()
 
             # Objective 8: compare both directions for the most-used corridors.
@@ -459,7 +466,7 @@ def analyze_metro(name, df):
             plt.legend()
             plt.gca().invert_yaxis()
             plt.tight_layout()
-            plt.savefig(OUT / f"{name}_directional_balance.png", dpi=160)
+            plt.savefig(OUT / "9_bmrcl_stationpair_hourly_directional_balance.png", dpi=160)
             plt.close()
 
             # Objective 9: assess how journey length relates to fare.  This is
@@ -480,7 +487,7 @@ def analyze_metro(name, df):
                     plt.ylabel("Fare")
                     plt.title("BMRCL fare by journey length")
                     plt.tight_layout()
-                    plt.savefig(OUT / f"{name}_journey_length_vs_fare.png", dpi=160)
+                    plt.savefig(OUT / "10_bmrcl_stationpair_hourly_journey_length_vs_fare.png", dpi=160)
                     plt.close()
 
             # Objective 10: summarize how fare slabs contribute to usage and
@@ -501,7 +508,7 @@ def analyze_metro(name, df):
                 axes[1].set_ylabel("Revenue")
                 axes[1].set_xlabel("Fare slab")
                 plt.tight_layout()
-                plt.savefig(OUT / f"{name}_fare_slab_performance.png", dpi=160)
+                plt.savefig(OUT / "11_bmrcl_stationpair_hourly_fare_slab_performance.png", dpi=160)
                 plt.close()
         print("Top station-pair flows saved (top 100).")
 

@@ -30,8 +30,6 @@ Thumbs.db
 *.bak
 
 # Generated analysis output
-analysis_output/
-analysis_output_*/
 analysis-output.zip
 analysis_output.zip
 
@@ -44,3 +42,19 @@ bmtc/shapes.txt
 bmtc/stop_times.txt
 station-hourly.csv
 stationpair-hourly-enhanced.csv
+
+# Raw datasets kept outside the versioned project structure
+data/raw/
+data/**/shapes.txt
+data/**/stop_times.txt
+data/**/trips.txt
+data/**/stops.txt
+data/**/translations.txt
+
+# Generated reports and local run artifacts
+analysis_output/
+analysis_output_*/
+*.log
+
+# Git LFS pointer files are used for intentionally tracked raw data.
+# See .gitattributes; ignored files above remain local-only.
