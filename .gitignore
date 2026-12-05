@@ -51,6 +51,11 @@ data/**/trips.txt
 data/**/stops.txt
 data/**/translations.txt
 
+# Versioned BMRCL inputs
+!data/BMRCL/
+!data/BMRCL/station-hourly.csv
+!data/BMRCL/stationpair-hourly-enhanced.csv.zip
+
 # Generated reports and local run artifacts
 analysis_output/
 analysis_output_*/

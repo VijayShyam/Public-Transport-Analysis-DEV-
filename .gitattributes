@@ -2,3 +2,5 @@
 # Local-only raw files remain excluded by .gitignore.
 data/raw/** filter=lfs diff=lfs merge=lfs -text
 bmtc/** filter=lfs diff=lfs merge=lfs -text
+data/BMRCL/station-hourly.csv filter=lfs diff=lfs merge=lfs -text
+data/BMRCL/stationpair-hourly-enhanced.csv.zip filter=lfs diff=lfs merge=lfs -text
